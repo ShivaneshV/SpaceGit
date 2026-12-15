@@ -158,9 +158,36 @@ sequenceDiagram
 erDiagram
     HANDOVERS ||--o{ SPATIAL_COMMITS : has
     HANDOVERS ||--o{ DIFF_AUDITS : has
-    HANDOVERS { long id PK string title string category long depositAmountInr string counterpartyUpi string contractText string status string utrReference }
-    SPATIAL_COMMITS { long id PK long handoverId FK string version int checkpointIndex string imagePath string poseMatrixJson string sha256Hash string keystoreSignatureBase64 }
-    DIFF_AUDITS { long id PK long handoverId FK int checkpointIndex string bboxJson string category string citedClause long estimatedCostInr boolean approvedByUser }
+    HANDOVERS {
+        long id PK
+        string title
+        string category
+        long depositAmountInr
+        string counterpartyUpi
+        string contractText
+        string status
+        string utrReference
+    }
+    SPATIAL_COMMITS {
+        long id PK
+        long handoverId FK
+        string version
+        int checkpointIndex
+        string imagePath
+        string poseMatrixJson
+        string sha256Hash
+        string keystoreSignatureBase64
+    }
+    DIFF_AUDITS {
+        long id PK
+        long handoverId FK
+        int checkpointIndex
+        string bboxJson
+        string category
+        string citedClause
+        long estimatedCostInr
+        boolean approvedByUser
+    }
 ```
 
 ## 🧰 Tech Stack
