@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SpaceGit: git diff for the physical world</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body{font-family:Inter,sans-serif;background:#05070d}
+  .mono{font-family:'JetBrains Mono',monospace}
+  .glow{box-shadow:0 0 60px -10px rgba(34,211,238,.35)}
+  .phone{width:340px;height:700px;border-radius:44px;border:10px solid #111827;background:#0b0f19;position:relative;overflow:hidden}
+  .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:90px;height:22px;background:#000;border-radius:12px;z-index:50}
+  .screen{position:absolute;inset:0;padding:40px 16px 16px;overflow-y:auto;display:none}
+  .screen.active{display:block;animation:fade .25s}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+  .screen::-webkit-scrollbar{display:none}
+  .chip{font-size:10px;padding:2px 8px;border-radius:999px;font-weight:700}
+  .grad{background:linear-gradient(90deg,#22d3ee,#a855f7,#f97316);-webkit-background-clip:text;color:transparent}
+  input[type=range].slider{-webkit-appearance:none;background:transparent;position:absolute;inset:0;width:100%;height:100%;margin:0;z-index:20;cursor:ew-resize}
+  input[type=range].slider::-webkit-slider-thumb{-webkit-appearance:none;width:4px;height:240px;background:transparent}
+  @keyframes pulse2{0%,100%{opacity:.4}50%{opacity:1}}
+  .pulse2{animation:pulse2 1.4s infinite}
+  @keyframes scan{0%{top:0}100%{top:100%}}
+  .scanline{position:absolute;left:0;right:0;height:2px;background:#22d3ee;box-shadow:0 0 12px #22d3ee;animation:scan 2.2s linear infinite}
+</style>
+</head>
+<body class="text-slate-200">
+
+<!-- NAV -->
+<nav class="sticky top-0 z-50 backdrop-blur bg-black/50 border-b border-white/5">
+  <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2 font-extrabold"><span class="text-cyan-400 mono">⎇</span> SpaceGit</div>
+    <div class="hidden md:flex gap-6 text-sm text-slate-400">
+      <a href="#problem" class="hover:text-white">Problem</a><a href="#how" class="hover:text-white">How</a>
+      <a href="#prototype" class="hover:text-white">Prototype</a><a href="#criteria" class="hover:text-white">Why it wins</a>
+      <a href="#business" class="hover:text-white">Business</a><a href="#roadmap" class="hover:text-white">Roadmap</a>
+    </div>
+    <a href="https://github.com/ShivaneshV/SpaceGit" class="text-xs mono px-3 py-1.5 rounded border border-cyan-400/40 text-cyan-300 hover:bg-cyan-400/10">GitHub →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="max-w-6xl mx-auto px-6 pt-20 pb-16 text-center">
+  <p class="mono text-xs text-cyan-400 mb-4">FinTech &amp; Commerce · Solo build by SHIVANESH</p>
+  <h1 class="text-5xl md:text-7xl font-extrabold leading-tight"><span class="mono">git diff</span> for the<br><span class="grad">physical world.</span></h1>
+  <p class="mt-6 max-w-2xl mx-auto text-slate-400 text-lg">An offline-first Android ledger that captures <b class="text-white">hardware-signed AR evidence</b> at handover, detects <b class="text-white">real damage</b> at return, audits it against <b class="text-white">your contract</b> with on-device AI, and settles deposits instantly over <b class="text-white">UPI</b>.</p>
+  <div class="mt-8 flex flex-wrap justify-center gap-3 mono text-sm">
+    <span class="px-4 py-2 rounded bg-white/5 border border-white/10">$ git commit v1.0</span>
+    <span class="text-slate-600 self-center">→</span>
+    <span class="px-4 py-2 rounded bg-white/5 border border-white/10">$ git diff v2.0</span>
+    <span class="text-slate-600 self-center">→</span>
+    <span class="px-4 py-2 rounded bg-cyan-400/10 border border-cyan-400/40 text-cyan-300">$ git merge --upi</span>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem" class="max-w-6xl mx-auto px-6 py-16">
+  <h2 class="text-3xl font-extrabold mb-2">The ₹ problem nobody versions</h2>
+  <p class="text-slate-400 mb-8">High-value handovers in India run on unverifiable WhatsApp photos.</p>
+  <div class="grid md:grid-cols-3 gap-4">
+    <div class="p-6 rounded-2xl bg-white/5 border border-white/10"><div class="text-3xl">🏠</div><h3 class="font-bold mt-2">Rental deposits</h3><p class="text-sm text-slate-400 mt-1">2–10 months' rent held. "That crack was already there" → arbitrary deductions.</p></div>
+    <div class="p-6 rounded-2xl bg-white/5 border border-white/10"><div class="text-3xl">🚗</div><h3 class="font-bold mt-2">Self-drive &amp; P2P gear</h3><p class="text-sm text-slate-400 mt-1">Old scratches billed to the next renter. No proof of pickup condition.</p></div>
+    <div class="p-6 rounded-2xl bg-white/5 border border-white/10"><div class="text-3xl">🛠️</div><h3 class="font-bold mt-2">Contractor milestones</h3><p class="text-sm text-slate-400 mt-1">"Is the work done?" stays disputed and payments get delayed.</p></div>
+  </div>
+  <div class="mt-4 p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-sm text-red-200">Root cause: photos have no verifiable <b>when</b>, <b>where</b>, or <b>angle</b>, can be swapped, and nobody objectively separates normal wear from billable damage <b>against the contract</b>.</div>
+</section>
+
+<!-- HOW -->
+<section id="how" class="max-w-6xl mx-auto px-6 py-16">
+  <h2 class="text-3xl font-extrabold mb-8">How it works</h2>
+  <div class="grid md:grid-cols-5 gap-3 text-sm">
+    <div class="p-5 rounded-2xl bg-white/5 border border-white/10"><div class="mono text-cyan-400 text-xs">01 · SETUP</div><p class="mt-2">Deposit ₹, counterparty VPA, PDF or bundled Indian contract template. Clauses are chunked locally.</p></div>
+    <div class="p-5 rounded-2xl bg-white/5 border border-white/10"><div class="mono text-cyan-400 text-xs">02 · COMMIT</div><p class="mt-2">ARCore 6-DoF pose + keyframes, SHA-256 hashed and <b>Keystore ECDSA</b> signed at shoot time.</p></div>
+    <div class="p-5 rounded-2xl bg-white/5 border border-white/10"><div class="mono text-cyan-400 text-xs">03 · DIFF</div><p class="mt-2">35% ghost overlay + pose arrows. OpenCV ORB → RANSAC → CLAHE → contours.</p></div>
+    <div class="p-5 rounded-2xl bg-white/5 border border-white/10"><div class="mono text-purple-400 text-xs">04 · AUDIT</div><p class="mt-2">On-device LiteRT-LM wakes <b>only on real change</b>, cites the clause, proposes a ₹ range.</p></div>
+    <div class="p-5 rounded-2xl bg-white/5 border border-white/10"><div class="mono text-orange-400 text-xs">05 · MERGE</div><p class="mt-2">Tamper check → signed PDF to WhatsApp → <span class="mono">upi://pay</span> intent + QR.</p></div>
+  </div>
+</section>
+
+<!-- PROTOTYPE -->
+<section id="prototype" class="max-w-6xl mx-auto px-6 py-16">
+  <h2 class="text-3xl font-extrabold mb-2">Interactive mobile prototype</h2>
+  <p class="text-slate-400 mb-8">Tap through all 6 screens. Drag the diff slider. Toggle deductions. Watch the UPI QR update live.</p>
+  <div class="flex flex-col lg:flex-row gap-10 items-center lg:items-start justify-center">
+    <!-- step list -->
+    <div class="flex lg:flex-col gap-2 flex-wrap justify-center" id="steps"></div>
+
+    <!-- PHONE -->
+    <div class="phone glow shrink-0">
+      <div class="notch"></div>
+
+      <!-- 1 HOME -->
+      <div class="screen" data-s="0">
+        <div class="flex items-center justify-between mb-4"><div><p class="text-[10px] mono text-cyan-400">LEDGER</p><h3 class="text-xl font-extrabold">SpaceGit</h3></div><span class="chip bg-emerald-500/15 text-emerald-300">🔐 Keystore OK</span></div>
+        <button onclick="go(1)" class="w-full mb-4 py-2 rounded-xl border border-dashed border-cyan-400/50 text-cyan-300 text-xs mono">⚡ Load Demo Preset</button>
+        <div class="space-y-3">
+          <div onclick="go(3)" class="p-4 rounded-2xl bg-white/5 border border-white/10 cursor-pointer hover:border-cyan-400/40">
+            <div class="flex justify-between"><p class="font-bold text-sm">2BHK, Koramangala</p><span class="chip bg-amber-500/15 text-amber-300">DIFF READY</span></div>
+            <p class="text-xs text-slate-400 mt-1">RENTAL · Deposit ₹60,000 · Ramesh K.</p>
+            <p class="mono text-[10px] text-slate-500 mt-2">v1.0 a3f9c21 → v2.0 7be04d9</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+            <div class="flex justify-between"><p class="font-bold text-sm">Self-drive Swift, KA-05</p><span class="chip bg-cyan-500/15 text-cyan-300">COMMITTED v1.0</span></div>
+            <p class="text-xs text-slate-400 mt-1">VEHICLE · Hold ₹10,000 · ZoomFleet</p>
+            <p class="mono text-[10px] text-slate-500 mt-2">v1.0 19d2e0a · 5 checkpoints</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 opacity-70">
+            <div class="flex justify-between"><p class="font-bold text-sm">Modular kitchen, Phase 2</p><span class="chip bg-emerald-500/15 text-emerald-300">SETTLED</span></div>
+            <p class="text-xs text-slate-400 mt-1">CONTRACTOR · ₹1,20,000 · UTR 4021…88</p>
+          </div>
+        </div>
+        <button onclick="go(1)" class="absolute bottom-6 right-6 w-14 h-14 rounded-2xl bg-cyan-400 text-black text-2xl font-bold shadow-lg">+</button>
+      </div>
+
+      <!-- 2 SETUP -->
+      <div class="screen" data-s="1">
+        <p class="text-[10px] mono text-cyan-400">NEW HANDOVER</p><h3 class="text-lg font-extrabold mb-3">Setup &amp; Contract</h3>
+        <label class="text-[10px] text-slate-400">Title</label>
+        <input class="w-full mb-2 px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-sm" value="2BHK, Koramangala">
+        <label class="text-[10px] text-slate-400">Category</label>
+        <div class="flex gap-1 mb-2 text-[11px]" id="cats">
+          <button class="flex-1 py-1.5 rounded-lg bg-cyan-400 text-black font-bold">RENTAL</button>
+          <button class="flex-1 py-1.5 rounded-lg bg-white/5">VEHICLE</button>
+          <button class="flex-1 py-1.5 rounded-lg bg-white/5">CONTRACTOR</button>
+        </div>
+        <label class="text-[10px] text-slate-400">Deposit (₹)</label>
+        <input id="depIn" class="w-full mb-2 px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-sm mono" value="60000" oninput="recalc()">
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="text-[10px] text-slate-400">Counterparty</label><input class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-sm" value="Ramesh K."></div>
+          <div><label class="text-[10px] text-slate-400">UPI VPA</label><input id="vpaIn" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-sm mono" value="ramesh@okaxis" oninput="recalc()"></div>
+        </div>
+        <p class="text-[10px] text-slate-400 mt-3 mb-1">Contract</p>
+        <div class="p-3 rounded-lg border border-dashed border-white/20 text-center text-xs text-slate-400 mb-2">📄 Upload PDF agreement</div>
+        <div class="space-y-1 text-xs" id="tpls">
+          <div class="p-2 rounded-lg bg-cyan-400/10 border border-cyan-400/40">✓ Flat Lease Agreement (11-month)</div>
+          <div class="p-2 rounded-lg bg-white/5 border border-white/10">Self-Drive Vehicle Rental</div>
+          <div class="p-2 rounded-lg bg-white/5 border border-white/10">Interior Contractor BOQ</div>
+        </div>
+        <p class="mono text-[10px] text-emerald-400 mt-2">✓ 14 clauses chunked locally → Room DB</p>
+        <button onclick="go(2)" class="w-full mt-3 py-3 rounded-xl bg-cyan-400 text-black font-bold text-sm">Start Commit v1.0 →</button>
+      </div>
+
+      <!-- 3 COMMIT -->
+      <div class="screen !p-0" data-s="2">
+        <div class="relative h-full bg-gradient-to-b from-slate-800 to-slate-950">
+          <svg viewBox="0 0 320 680" class="absolute inset-0 w-full h-full opacity-80" id="roomCam"></svg>
+          <div class="scanline"></div>
+          <div class="absolute top-10 left-3 right-3 flex justify-between items-center">
+            <span class="chip bg-black/60 mono">● AR TRACKING</span><button class="chip bg-black/60" onclick="this.textContent=this.textContent.includes('OFF')?'🔦 ON':'🔦 OFF'">🔦 OFF</button>
+          </div>
+          <div class="absolute top-20 left-3 right-3 flex gap-1" id="stepper"></div>
+          <div class="absolute inset-x-12 top-56 h-56 border-2 border-cyan-400/80 rounded-xl"></div>
+          <div class="absolute top-[30rem] left-3 right-3 p-3 rounded-xl bg-black/70 text-xs">
+            <p class="text-cyan-300">🔊 <span id="tts">"Point at Wall A. Hold steady…"</span></p>
+            <p class="mono text-[10px] text-slate-400 mt-1" id="pose">pose [0.00, 1.42, -0.31 | 0.01, 0.70, 0.00, 0.71]</p>
+            <p class="mono text-[10px] text-emerald-400 mt-1" id="sig"></p>
+          </div>
+          <button onclick="capture()" id="capBtn" class="absolute bottom-6 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full border-4 border-white bg-white/20"></button>
+        </div>
+      </div>
+
+      <!-- 4 DIFF -->
+      <div class="screen" data-s="3">
+        <p class="text-[10px] mono text-cyan-400">git diff v1.0..v2.0</p><h3 class="text-lg font-extrabold">Spatial Diff · Wall A</h3>
+        <div class="flex items-center gap-2 my-2 text-[10px]">
+          <span class="chip bg-emerald-500/15 text-emerald-300">⬆ POSE LOCKED Δ 2.1°</span>
+          <span class="chip bg-white/10">Ghost 35%</span><span class="chip bg-white/10">720p · ORB</span>
+        </div>
+        <div class="relative h-60 rounded-xl overflow-hidden border border-white/10 select-none" id="diffBox">
+          <svg viewBox="0 0 300 240" class="absolute inset-0 w-full h-full" id="afterSvg"></svg>
+          <div class="absolute inset-0 overflow-hidden" id="beforeWrap" style="width:50%"><svg viewBox="0 0 300 240" class="h-full" style="width:300px;max-width:none" id="beforeSvg"></svg></div>
+          <div class="absolute top-0 bottom-0 w-0.5 bg-white z-10" id="divider" style="left:50%"><div class="absolute top-1/2 -translate-y-1/2 -left-3 w-6 h-6 rounded-full bg-white text-black text-[10px] flex items-center justify-center font-bold">⇔</div></div>
+          <span class="absolute top-2 left-2 chip bg-black/70 z-10">v1.0</span><span class="absolute top-2 right-2 chip bg-black/70 z-10">v2.0</span>
+          <input type="range" min="0" max="100" value="50" class="slider" oninput="slide(this.value)">
+        </div>
+        <div class="mt-3 space-y-1 mono text-[11px]">
+          <div class="p-2 rounded bg-red-500/10 text-red-300">- crack_wall_A   bbox[48,62,70,40]  Δ 4.1%</div>
+          <div class="p-2 rounded bg-red-500/10 text-red-300">- ac_remote      bbox[196,150,28,14] MISSING</div>
+          <div class="p-2 rounded bg-emerald-500/10 text-emerald-300">+ wall_hook      bbox[240,70,14,14]  ADDED</div>
+        </div>
+        <p class="mono text-[10px] text-slate-500 mt-2">homography inliers 412/538 · CLAHE L* · morph open 5×5</p>
+        <button onclick="go(4)" class="w-full mt-3 py-3 rounded-xl bg-purple-500 font-bold text-sm">🧠 Wake On-Device Audit →</button>
+      </div>
+
+      <!-- 5 AUDIT -->
+      <div class="screen" data-s="4">
+        <p class="text-[10px] mono text-purple-400">LiteRT-LM · NPU · OFFLINE</p><h3 class="text-lg font-extrabold">AI Contract Audit</h3>
+        <p class="mono text-[10px] text-slate-500 mb-3" id="auditStat">3 crops · 2.8 s · thinking off · 41°C</p>
+        <div class="space-y-3" id="audits"></div>
+        <button onclick="go(5)" class="w-full mt-3 py-3 rounded-xl bg-orange-500 font-bold text-sm">git merge →</button>
+      </div>
+
+      <!-- 6 RECEIPT -->
+      <div class="screen" data-s="5">
+        <p class="text-[10px] mono text-orange-400">git merge</p><h3 class="text-lg font-extrabold mb-2">Receipt &amp; Settle</h3>
+        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/40 text-xs text-emerald-300 mb-3">🛡️ <b>Tamper-Free Verified</b> · 10/10 ECDSA signatures valid</div>
+        <div class="p-3 rounded-xl bg-white/5 border border-white/10 text-sm space-y-1 mono">
+          <div class="flex justify-between"><span class="text-slate-400">Deposit</span><span id="rDep">₹60,000</span></div>
+          <div class="flex justify-between text-red-300"><span>Deductions</span><span id="rDed">-₹0</span></div>
+          <div class="flex justify-between font-bold border-t border-white/10 pt-1"><span>Net refund</span><span class="text-emerald-300" id="rNet">₹0</span></div>
+        </div>
+        <button class="w-full mt-3 py-2.5 rounded-xl bg-white/10 text-sm">📄 Export Signed PDF → WhatsApp</button>
+        <button class="w-full mt-2 py-2.5 rounded-xl bg-orange-500 font-bold text-sm">₹ Pay via UPI App</button>
+        <div class="mt-3 p-3 rounded-xl bg-white flex flex-col items-center"><div id="qr"></div></div>
+        <p class="mono text-[9px] text-slate-500 mt-2 break-all" id="uri"></p>
+        <input class="w-full mt-2 px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-xs mono" placeholder="Log UTR (12 digits)">
+        <button class="w-full mt-2 py-2 rounded-xl border border-emerald-500/50 text-emerald-300 text-xs" onclick="this.textContent='✓ Settled · ledger closed'">Mark Settled</button>
+      </div>
+    </div>
+
+    <!-- caption -->
+    <div class="max-w-xs text-sm text-slate-400" id="caption"></div>
+  </div>
+</section>
+
+<!-- CRITERIA -->
+<section id="criteria" class="max-w-6xl mx-auto px-6 py-16">
+  <h2 class="text-3xl font-extrabold mb-8">Why SpaceGit scores</h2>
+  <div class="grid md:grid-cols-2 gap-4">
+    <div class="p-6 rounded-2xl bg-gradient-to-br from-cyan-500/10 to-transparent border border-cyan-500/20"><p class="mono text-xs text-cyan-400">INNOVATION · 25</p><p class="mt-2 text-sm">Version-control semantics for physical condition. Pose-locked evidence. Capture-time hardware signatures. Event-triggered two-stage AI that cites <i>your</i> contract.</p></div>
+    <div class="p-6 rounded-2xl bg-gradient-to-br from-emerald-500/10 to-transparent border border-emerald-500/20"><p class="mono text-xs text-emerald-400">MOBILE RELEVANCE · 25</p><p class="mt-2 text-sm">ARCore VIO, CameraX wide + tele, NPU/GPU inference, hardware Keystore, offline TTS, native UPI intent. None of it is possible in a browser.</p></div>
+    <div class="p-6 rounded-2xl bg-gradient-to-br from-purple-500/10 to-transparent border border-purple-500/20"><p class="mono text-xs text-purple-400">FEASIBILITY · 25</p><p class="mt-2 text-sm">Shipping libraries only (ARCore, OpenCV, LiteRT-LM, Room, ZXing). Deterministic CV with no training. No backend. One-tap demo preset. A 4-day roadmap.</p></div>
+    <div class="p-6 rounded-2xl bg-gradient-to-br from-orange-500/10 to-transparent border border-orange-500/20"><p class="mono text-xs text-orange-400">REAL-WORLD IMPACT · 25</p><p class="mt-2 text-sm">Protects tenants, renters and small contractors. Interiors stay private on-device. Works offline. Settles on UPI rails India already uses.</p></div>
+  </div>
+</section>
+
+<!-- BUSINESS -->
+<section id="business" class="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-4">
+  <div class="p-6 rounded-2xl bg-white/5 border border-white/10"><p class="mono text-xs text-cyan-400">B2C FREEMIUM</p><p class="text-3xl font-extrabold mt-2">₹49–₹99</p><p class="text-sm text-slate-400">per verified ledger · 1 free handover/month</p></div>
+  <div class="p-6 rounded-2xl bg-white/5 border border-white/10"><p class="mono text-xs text-orange-400">B2B SDK / API</p><p class="text-3xl font-extrabold mt-2">₹10–₹25</p><p class="text-sm text-slate-400">per inspection · rental platforms, self-drive fleets, movers, co-living, insurers</p></div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap" class="max-w-6xl mx-auto px-6 py-16">
+  <h2 class="text-3xl font-extrabold mb-8">4-day prototype sprint</h2>
+  <div class="grid md:grid-cols-4 gap-3 text-sm">
+    <div class="p-5 rounded-2xl bg-white/5 border border-white/10"><p class="mono text-cyan-400 text-xs">DAY 1</p><p class="mt-2">Gradle, Room DB, CryptoSigner, ARCore Commit v1.0 + TTS</p></div>
+    <div class="p-5 rounded-2xl bg-white/5 border border-white/10"><p class="mono text-cyan-400 text-xs">DAY 2</p><p class="mt-2">Ghost overlay, pose arrows, OpenCV diff engine, slider</p></div>
+    <div class="p-5 rounded-2xl bg-white/5 border border-white/10"><p class="mono text-purple-400 text-xs">DAY 3</p><p class="mt-2">Contract parser, templates, LiteRT-LM JSON audit</p></div>
+    <div class="p-5 rounded-2xl bg-white/5 border border-white/10"><p class="mono text-orange-400 text-xs">DAY 4</p><p class="mt-2">PDF receipt, UPI + QR, demo preset, telemetry tuning</p></div>
+  </div>
+</section>
+
+<footer class="text-center text-xs text-slate-600 py-10 border-t border-white/5">SpaceGit · Solo build by SHIVANESH · All code original; open-source libraries attributed · No third-party device trademarks used.</footer>
+
+<script>
+const names=["Ledger Home","Setup Contract","Commit v1.0","Diff Scan v2.0","AI Audit","Receipt & Settle"];
+const caps=[
+ "<b class='text-white'>Ledger Home.</b> Every handover is a repo. Status chips track commit → diff → settled. Judges can hit <i>Load Demo Preset</i> to run the full pipeline.",
+ "<b class='text-white'>Setup.</b> Deposit, counterparty UPI VPA, and a PDF or one of 3 bundled Indian contract templates. Clauses are parsed offline into Room.",
+ "<b class='text-white'>Commit v1.0.</b> Tap the shutter to lock each checkpoint. Each frame stores an ARCore 6-DoF pose and is SHA-256 hashed + Keystore-signed instantly.",
+ "<b class='text-white'>Diff v2.0.</b> Drag the slider. The ghost overlay and pose lock make the frames comparable. OpenCV marks red (−) damage/missing and green (+) additions.",
+ "<b class='text-white'>AI Audit.</b> The on-device model wakes only for changed crops, classifies each, cites the clause, and proposes a ₹ range. Toggle to approve.",
+ "<b class='text-white'>git merge.</b> Signatures re-verified, PDF receipt exported, and the UPI intent + live QR reflect the approved math."];
+let cur=0;
+const steps=document.getElementById('steps');
+names.forEach((n,i)=>{const b=document.createElement('button');b.className='px-3 py-2 rounded-lg text-xs mono text-left border border-white/10 hover:border-cyan-400/50';b.textContent=(i+1)+'. '+n;b.onclick=()=>go(i);steps.appendChild(b)});
+function go(i){cur=i;document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',+s.dataset.s===i));
+ [...steps.children].forEach((b,j)=>{b.classList.toggle('bg-cyan-400',j===i);b.classList.toggle('text-black',j===i)});
+ document.getElementById('caption').innerHTML=caps[i]; if(i===5)recalc();}
+
+// room scene
+function room(after){return `
+ <rect width="300" height="240" fill="${after?'#2a2f3d':'#2d3344'}"/>
+ <rect y="180" width="300" height="60" fill="#3b3226"/>
+ <rect x="30" y="40" width="110" height="80" fill="#4b5563" stroke="#64748b"/>
+ <rect x="38" y="48" width="94" height="64" fill="#7dd3fc" opacity=".35"/>
+ <rect x="170" y="140" width="90" height="40" fill="#78350f"/>
+ <rect x="175" y="180" width="6" height="30" fill="#78350f"/><rect x="250" y="180" width="6" height="30" fill="#78350f"/>
+ <circle cx="230" cy="135" r="9" fill="#16a34a"/>
+ ${after?'':'<rect x="196" y="150" width="28" height="9" rx="3" fill="#e5e7eb"/>'}
+ ${after?'<path d="M60 70 L72 84 L66 92 L84 104" stroke="#111" stroke-width="2" fill="none"/><circle cx="247" cy="77" r="4" fill="#d1d5db"/>':''}
+ ${after?`<rect x="48" y="62" width="44" height="50" fill="none" stroke="#ef4444" stroke-width="2.5"/><text x="48" y="58" fill="#ef4444" font-size="10" font-family="monospace">- crack</text>
+ <rect x="192" y="146" width="36" height="17" fill="none" stroke="#ef4444" stroke-width="2.5"/><text x="186" y="172" fill="#ef4444" font-size="10" font-family="monospace">- remote</text>
+ <rect x="238" y="68" width="18" height="18" fill="none" stroke="#22c55e" stroke-width="2.5"/><text x="232" y="62" fill="#22c55e" font-size="10" font-family="monospace">+ hook</text>`:''}`}
+document.getElementById('beforeSvg').innerHTML=room(false);
+document.getElementById('afterSvg').innerHTML=room(true);
+document.getElementById('roomCam').innerHTML=`<g transform="scale(1.07 2.83)">${room(false)}</g>`;
+function slide(v){document.getElementById('beforeWrap').style.width=v+'%';document.getElementById('divider').style.left=v+'%'}
+
+// commit stepper
+const cps=["Wall A","Furniture","AC Unit","Floor","Door"];let cpi=0;
+function drawStepper(){document.getElementById('stepper').innerHTML=cps.map((c,i)=>`<div class="flex-1 text-center text-[9px] py-1 rounded ${i<cpi?'bg-emerald-500 text-black font-bold':i===cpi?'bg-cyan-400/30 text-cyan-200 pulse2':'bg-black/50'}">${i<cpi?'✓ ':''}${c}</div>`).join('')}
+drawStepper();
+function hex(n){return [...crypto.getRandomValues(new Uint8Array(n))].map(b=>b.toString(16).padStart(2,'0')).join('')}
+function capture(){if(cpi>=cps.length){go(3);return}
+ document.getElementById('sig').textContent=`✓ ${cps[cpi]} sha256 ${hex(6)}… · ECDSA signed`;
+ cpi++;drawStepper();
+ const p=()=>(Math.random()*2-1).toFixed(2);
+ document.getElementById('pose').textContent=`pose [${p()}, 1.4${cpi}, ${p()} | ${p()}, 0.7${cpi}, 0.0${cpi}, 0.71]`;
+ document.getElementById('tts').textContent=cpi<cps.length?`"Checkpoint ${cpi} locked. Now point at ${cps[cpi]}."`:`"All checkpoints committed. Tap to continue."`;
+ if('speechSynthesis' in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(document.getElementById('tts').textContent.replace(/"/g,'')))}
+ if(cpi>=cps.length)document.getElementById('capBtn').classList.add('bg-emerald-500');}
+
+// audits
+const audits=[
+ {s:"Hairline crack, Wall A (40 cm)",c:"BILLABLE_DAMAGE",cl:"Clause 7.1: Tenant shall bear cost of repair for damage beyond normal wear and tear.",d:2200,r:"₹1,500 – ₹3,000",re:"New structural crack absent in v1.0. Bengaluru putty + paint patch rate applied.",on:true,col:"red"},
+ {s:"Missing AC remote on side table",c:"MISSING_ITEM",cl:"Clause 4.2: Tenant is responsible for all listed fixtures and remotes.",d:650,r:"₹450 – ₹900",re:"Item present in Commit v1.0 is absent in Commit v2.0 and covered under inventory clause.",on:true,col:"amber"},
+ {s:"Wall hook installed near window",c:"NORMAL_WEAR",cl:"Clause 7.3: Minor fixtures for hanging items are permitted.",d:0,r:"₹0",re:"Small hook permitted under clause; no deduction.",on:false,col:"slate"}];
+const colors={red:"bg-red-500/15 text-red-300",amber:"bg-amber-500/15 text-amber-300",slate:"bg-slate-500/20 text-slate-300"};
+function drawAudits(){document.getElementById('audits').innerHTML=audits.map((a,i)=>`
+ <div class="p-3 rounded-xl bg-white/5 border ${a.on?'border-purple-400/40':'border-white/10'}">
+  <div class="flex justify-between items-start gap-2"><p class="text-xs font-bold">${a.s}</p><span class="chip ${colors[a.col]} shrink-0">${a.c}</span></div>
+  <p class="text-[10px] text-cyan-300 mt-1 italic">${a.cl}</p>
+  <p class="text-[10px] text-slate-400 mt-1">${a.re}</p>
+  <div class="flex justify-between items-center mt-2"><span class="mono text-xs">₹${a.d.toLocaleString('en-IN')} <span class="text-slate-500">(${a.r})</span></span>
+  <button onclick="audits[${i}].on=!audits[${i}].on;drawAudits()" class="w-10 h-5 rounded-full relative ${a.on?'bg-purple-500':'bg-white/20'}"><span class="absolute top-0.5 w-4 h-4 rounded-full bg-white transition-all ${a.on?'left-5':'left-0.5'}"></span></button></div>
+ </div>`).join('')}
+drawAudits();
+
+// settle
+let qr;
+function recalc(){const dep=+document.getElementById('depIn').value||0;const ded=audits.filter(a=>a.on).reduce((s,a)=>s+a.d,0);const net=Math.max(dep-ded,0);
+ const f=n=>'₹'+n.toLocaleString('en-IN');
+ document.getElementById('rDep').textContent=f(dep);document.getElementById('rDed').textContent='-'+f(ded);document.getElementById('rNet').textContent=f(net);
+ const vpa=document.getElementById('vpaIn').value;
+ const uri=`upi://pay?pa=${encodeURIComponent(vpa)}&pn=${encodeURIComponent('Ramesh K')}&am=${net.toFixed(2)}&cu=INR&tr=SG${Date.now().toString().slice(-8)}&tn=${encodeURIComponent('SpaceGit deposit refund')}`;
+ document.getElementById('uri').textContent=uri;
+ const el=document.getElementById('qr');el.innerHTML='';
+ if(window.QRCode){qr=new QRCode(el,{text:uri,width:140,height:140})}else{el.innerHTML='<p class="text-black text-xs">QR (offline)</p>'}}
+go(0);
+</script>
+</body>
+</html>
